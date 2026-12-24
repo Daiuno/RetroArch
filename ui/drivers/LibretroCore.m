@@ -814,6 +814,18 @@ static void LibretroWithAzahar(void (^body)(dylib_t lib)) {
     [[self getRetroArch] setPSXAnalog:isAnalog];
 }
 
+- (void)setPSXMouseOnPort:(unsigned)port {
+    [[self getRetroArch] setPSXMouseOnPort:port];
+}
+
+- (void)moveMouseX:(int16_t)x y:(int16_t)y {
+    [[self getRetroArch] moveMouseX:x y:y];
+}
+
+- (void)setMouseButton:(BOOL)isLeft pressed:(BOOL)pressed {
+    [[self getRetroArch] setMouseButton:isLeft pressed:pressed];
+}
+
 - (void)setWiiController:(LibretroWiiController)type {
     [[self getRetroArch] setWiiController:type];
 }

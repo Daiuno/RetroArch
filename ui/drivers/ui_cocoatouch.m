@@ -2777,6 +2777,38 @@ bool set_shader_preset(const char * _Nullable preset_path)
     }
 }
 
+- (void)setPSXMouseOnPort:(unsigned)port {
+    // Many mouse games predate the DualShock. Beetle reports a DualShock as analog, which they ignore,
+    // so the pad next to a mouse is always the digital one.
+    for (unsigned i = 0; i < 8; i++) {
+        retro_ctx_controller_info_t pad;
+        pad.port   = i;
+        pad.device = (i == port) ? RETRO_DEVICE_SUBCLASS(RETRO_DEVICE_MOUSE, 0) : RETRO_DEVICE_JOYPAD;
+        core_set_controller_port_device(&pad);
+        input_config_set_device(i, pad.device);
+    }
+}
+
+- (void)moveMouseX:(int16_t)x y:(int16_t)y {
+    cocoa_input_data_t *apple = (cocoa_input_data_t*) input_state_get_ptr()->current_data;
+    if (!apple)
+        return;
+    // cocoa_input_poll turns the change in window_pos into this frame's relative motion.
+    apple->window_pos_x += x;
+    apple->window_pos_y += y;
+}
+
+- (void)setMouseButton:(BOOL)isLeft pressed:(BOOL)pressed {
+    cocoa_input_data_t *apple = (cocoa_input_data_t*) input_state_get_ptr()->current_data;
+    if (!apple)
+        return;
+    uint32_t mask = isLeft ? (1 << 0) : (1 << 1);
+    if (pressed)
+        apple->mouse_buttons |= mask;
+    else
+        apple->mouse_buttons &= ~mask;
+}
+
 - (void)setWiiController:(NSInteger)controllerType {
     // Dolphin DolphinLibretro/Input.cpp — Wii devices on ports 0–3:
     // RETRO_DEVICE_WIIMOTE           = RETRO_DEVICE_JOYPAD

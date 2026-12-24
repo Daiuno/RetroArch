@@ -151,6 +151,11 @@ UINavigationControllerDelegate> {
 - (id _Nullable)getDiskInfo;
 - (BOOL)insertDisk:(NSString *_Nonnull)path;
 - (void)setPSXAnalog:(BOOL)isAnalog;
+/// Plugs a PlayStation Mouse into `port` (0 or 1) and a digital controller into every other port.
+- (void)setPSXMouseOnPort:(unsigned)port;
+/// Relative mouse motion, in mouse counts. Positive y moves down.
+- (void)moveMouseX:(int16_t)x y:(int16_t)y;
+- (void)setMouseButton:(BOOL)isLeft pressed:(BOOL)pressed;
 /// Matches LibretroWiiController. Real Wiimote is not exposed.
 - (void)setWiiController:(NSInteger)controllerType;
 - (void)setReloadDelay:(double)delay;
